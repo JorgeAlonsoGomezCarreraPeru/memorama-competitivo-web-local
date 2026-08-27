@@ -19,7 +19,7 @@ A continuación se muestra el esquema de la entidad principal del sistema para e
 | :--- | :--- | :--- |
 | `id` | Integer | Identificador único (Clave Primaria, Autoincremental) |
 | `alias` | String(50) | Nombre de usuario único para autenticación en el sistema |
-| `password_hash` | String(255) | Contraseña cifrada (Werkzeug Security) |
+| `password_hash` | String(255) | Contraseña cifrada |
 | `partidas_ganadas_solitario` | Integer | Total de partidas completadas en modo solitario |
 | `partidas_ganadas_versus` | Integer | Total de victorias en modo multijugador local |
 | `partidas_perdidas_versus` | Integer | Total de derrotas en modo multijugador local |
