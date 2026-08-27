@@ -8,8 +8,8 @@ Sistema web privado diseñado bajo el patrón MVC para la gestión de usuarios, 
 * **Base de Datos:** SQLite (ORM)
 * **Frontend:** HTML5 (Plantillas Jinja2), CSS3 (Glassmorphism, Flexbox/Grid), Vanilla JavaScript (ES6+)
 * **Arquitectura:** MVC (Modelo-Vista-Controlador) mediante Blueprints
-
 ---
+![Pantalla de inicio de Memorama](imagen.jpg)
 
 ## 🗄️ Estructura de la Base de Datos
 
