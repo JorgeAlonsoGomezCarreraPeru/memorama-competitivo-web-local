@@ -1,4 +1,4 @@
-# 🧠 Sistema Web de Memorama Competitivo
+# 🧠 Sistema Web de Memorama Competitivo Local
 
 Sistema web privado diseñado bajo el patrón MVC para la gestión de usuarios, administración de partidas en modo solitario (control automático de cronómetro/turnos) y partidas multijugador locales (Versus 1 vs 1) con registro de estadísticas históricas.
 
