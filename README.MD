@@ -63,7 +63,9 @@ pip install Flask Flask-SQLAlchemy Werkzeug python-dotenv
 **5. Configurar Variables de Entorno (Crítico)**
 Por seguridad, las claves del sistema no están en el repositorio. Debes crear un archivo llamado `.env` en la raíz del proyecto y agregar lo siguiente:
 ```env
-SECRET_KEY=escribe_aqui_una_clave_aleatoria_y_segura
+SECRET_KEY=********************
+FLASK_ENV=********
+PORT=******
 ```
 
 **6. Inicializar el Servidor**
