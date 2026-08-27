@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jugando Memorama - Solitario</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body id="pagina-juego">
+    <script src="{{ url_for('static', filename='js/core.js') }}"></script>
+
+
+    <header class="navbar">
+        <div class="logo">MEMORAMA <span>SOLITARIO</span></div>
+        <div class="user-menu">
+            <span class="user-alias">Jugador: <strong>{{ alias }}</strong></span>
+            <button id="btn-abandonar" class="btn-logout">Abandonar Partida</button>
+        </div>
+    </header>
+
+    <main class="game-container">
+        
+
+        <div class="game-stats glass-panel">
+            <div class="stat-box">
+                <span class="stat-label">Cronómetro</span>
+                <span id="timer" class="stat-val text-blue">0.0s</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-label">Turnos</span>
+                <span id="moves" class="stat-val text-purple">0</span>
+            </div>
+        </div>
+
+
+        <div id="game-board" class="game-board"></div>
+
+    </main>
+
+    <div id="victory-screen" class="victory-overlay hidden">
+        <div class="glass-panel text-center">
+            <h2 class="text-green">¡RETO COMPLETADO!</h2>
+            <p>Tiempo: <strong id="final-time" class="text-blue"></strong> segundos</p>
+            <p>Turnos utilizados: <strong id="final-moves" class="text-purple"></strong></p>
+            <button id="btn-volver" class="btn btn-primario btn-block">Volver al Dashboard</button>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/game.js') }}"></script>
+</body>
+</html>

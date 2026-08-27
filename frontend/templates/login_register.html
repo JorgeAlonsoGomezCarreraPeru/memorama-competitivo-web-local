@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memorama - Acceso</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body id="pagina-auth">
+
+    <div class="mensajes-flash">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alerta {{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+    </div>
+
+    <div class="contenedor-cortinas">
+        
+        <div class="panel-lateral izquierdo">
+            <div class="etiqueta-lateral">INICIAR SESIÓN</div>
+            <div class="contenido-formulario">
+                <h2>Iniciar Sesión</h2>
+                <form id="form-login" action="{{ url_for('auth.login') }}" method="POST">
+                    <div class="grupo-input">
+                        <label for="login-alias">Alias</label>
+                        <input type="text" id="login-alias" name="alias" required autocomplete="username" placeholder="Ingresa tu alias">
+                    </div>
+                    <div class="grupo-input">
+                        <label for="login-password">Contraseña</label>
+                        <input type="password" id="login-password" name="password" required autocomplete="current-password" placeholder="••••••••">
+                    </div>
+                    <button type="submit" class="btn btn-primario">Entrar a Jugar</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="panel-central">
+            <h1 class="titulo-animado">MEMORAMA</h1>
+            <p class="subtitulo">El desafío definitivo para tu memoria.</p>
+            <p class="instruccion">Pasa el cursor por los extremos para comenzar</p>
+        </div>
+
+        <div class="panel-lateral derecho">
+            <div class="etiqueta-lateral">REGISTRARSE</div>
+            <div class="contenido-formulario">
+                <h2>Crear Cuenta</h2>
+                <form id="form-registro" action="{{ url_for('auth.registro') }}" method="POST">
+                    <div class="grupo-input">
+                        <label for="reg-alias">Nuevo Alias</label>
+                        <input type="text" id="reg-alias" name="alias" required autocomplete="off" placeholder="Crea un alias">
+                    </div>
+                    <div class="grupo-input">
+                        <label for="reg-password">Contraseña</label>
+                        <input type="password" id="reg-password" name="password" required autocomplete="new-password" placeholder="Crea una contraseña">
+                    </div>
+                    <button type="submit" class="btn btn-secundario">Registrarse</button>
+                </form>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

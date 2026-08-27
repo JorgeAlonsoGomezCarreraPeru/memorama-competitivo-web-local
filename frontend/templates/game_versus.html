@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jugando Memorama - Versus</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body id="pagina-juego">
+    <script src="{{ url_for('static', filename='js/core.js') }}"></script>
+
+    <header class="navbar">
+        <div class="logo">MEMORAMA <span>VERSUS</span></div>
+        <div class="user-menu">
+            <span class="user-alias">Host: <strong>{{ alias }}</strong></span>
+            <button id="btn-abandonar" class="btn-logout">Abandonar Partida</button>
+        </div>
+    </header>
+
+    <main class="game-container">
+        
+        <!-- Marcador de Jugadores -->
+        <div class="game-stats glass-panel" style="gap: 100px;">
+            <div id="panel-p1" class="stat-box" style="border-bottom: 3px solid #89b4fa; padding-bottom: 5px;">
+                <span class="stat-label text-blue">{{ alias }}</span>
+                <span id="score-p1" class="stat-val text-blue">0</span>
+            </div>
+            <div id="panel-p2" class="stat-box" style="border-bottom: 3px solid transparent; padding-bottom: 5px;">
+                <span class="stat-label text-green">Invitado</span>
+                <span id="score-p2" class="stat-val text-green">0</span>
+            </div>
+        </div>
+
+        <div id="game-board" class="game-board"></div>
+
+    </main>
+
+    <div id="victory-screen" class="victory-overlay hidden">
+        <div class="glass-panel text-center">
+            <h2 id="winner-title" class="text-purple"></h2>
+            <p>Puntuación Final:</p>
+            <p><strong class="text-blue">{{ alias }}:</strong> <span id="final-p1"></span> pares</p>
+            <p><strong class="text-green">Invitado:</strong> <span id="final-p2"></span> pares</p>
+            <button id="btn-volver" class="btn btn-primario btn-block">Volver al Dashboard</button>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/game_versus.js') }}"></script>
+</body>
+</html>

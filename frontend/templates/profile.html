@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - {{ usuario.alias }}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body id="pagina-perfil">
+
+    <header class="navbar">
+        <div class="logo">MEMORAMA <span>COMPETITIVO</span></div>
+        <div class="user-menu">
+            <span class="user-alias">Jugador: <strong>{{ usuario.alias }}</strong></span>
+            <a href="{{ url_for('auth.logout')}}" class="btn-logout">Cerrar Sesión</a>
+        </div>
+    </header>
+
+    <main class="dashboard-container">
+        
+        <section class="game-modes">
+            <h2 class="section-title">Selecciona Modo de Juego</h2>
+            
+            <div class="modes-grid">
+                <div class="mode-card glass-panel">
+                    <div class="mode-icon">⏱️</div>
+                    <h3>Modo Solitario</h3>
+                    <p>Compite contra el tiempo y mide la precisión de tus turnos.</p>
+                    <a href="{{ url_for('game.jugar_solitario')}}" class="btn btn-primario btn-block">Jugar Solitario</a>
+                </div>
+
+                <div class="mode-card glass-panel">
+                    <div class="mode-icon">⚔️</div>
+                    <h3>Modo Versus (1 vs 1)</h3>
+                    <p>Desafía a otro jugador en la misma máquina por la victoria.</p>
+                    <a href="{{ url_for('game.jugar_versus')}}" class="btn btn-secundario btn-block" style="text-decoration: none;">Jugar Versus</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="statistics">
+            <h2 class="section-title">Tus Estadísticas Históricas</h2>
+            
+            <div class="stats-grid">
+                <div class="stat-card glass-panel">
+                    <span class="stat-title">Ganadas (Solitario)</span>
+                    <span class="stat-value text-blue">{{ usuario.partidas_ganadas_solitario }}</span>
+                </div>
+                
+                <div class="stat-card glass-panel">
+                    <span class="stat-title">Ganadas (Versus)</span>
+                    <span class="stat-value text-green">{{ usuario.partidas_ganadas_versus }}</span>
+                </div>
+
+                <div class="stat-card glass-panel">
+                    <span class="stat-title">Perdidas (Versus)</span>
+                    <span class="stat-value text-red">{{ usuario.partidas_perdidas_versus }}</span>
+                </div>
+                
+                <div class="stat-card glass-panel">
+                    <span class="stat-title">Mejor Tiempo</span>
+                    <span class="stat-value text-purple">
+                        {% if usuario.mejor_tiempo_historico > 0 %}
+                            {{ "%.2f"|format(usuario.mejor_tiempo_historico) }}s
+                        {% else %}
+                            --
+                        {% endif %}
+                    </span>
+                </div>
+                
+                <div class="stat-card glass-panel">
+                    <span class="stat-title">Menor Cantidad Turnos</span>
+                    <span class="stat-value text-yellow">
+                        {% if usuario.menor_cantidad_turnos > 0 %}
+                            {{ usuario.menor_cantidad_turnos }}
+                        {% else %}
+                            --
+                        {% endif %}
+                    </span>
+                </div>
+                
+                <div class="stat-card glass-panel alert-card">
+                    <span class="stat-title">Partidas Abandonadas</span>
+                    <span class="stat-value text-red">{{ usuario.abandonos }}</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        window.history.pushState(null, null, window.location.href);
+        window.addEventListener('popstate', function () {
+            window.history.pushState(null, null, window.location.href);
+        });
+    </script>
+</body>
+</html>
